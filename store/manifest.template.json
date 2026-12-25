@@ -1,0 +1,30 @@
+{
+  "abi": "prg32-metadata-1.0",
+  "id": "org.riscv-prg32.spacefall",
+  "title": "Space Fall",
+  "version": "2.0.0",
+  "summary": "A formation shooter in the golden-age arcade tradition: diving alien waves, a gravity snare that steals your ship, twin-ship rescues, four sectors with four bosses, power-ups, and network squadrons and duels.",
+  "description": "Aliens assemble in formation over the last stargate and peel off in diving attacks. Wardens hover to cast a gravity snare that captures your fighter: shoot the warden while it dives to free the captive and fly a twin ship. Four sectors of five stages, each with its own sky, aliens and formations, a bonus star gate (40 targets, no return fire) and a boss: Hive Queen, Crimson Claw, Frost Eye and Gate Tyrant. Capsules give rapid fire, spread shot, a shield and smart bombs; quick kills chain up to x4; three skill levels; analog sticks steer proportionally. NET SQUADRON: up to eight consoles fly together, share every boss and bring back pilots who ran out of ships. NET DUEL: kill chains send meteors to the rivals and the last pilot flying wins. microSD (ESP32-P4): hall of fame, statistics, flight log, BMP screenshots and CARD CHECK, a self-test of every microSD call. Original pixel art, an eleven-song four-channel MOD soundtrack and 17 stereo, mono-safe effects that follow their source.",
+  "authors": [
+    "PRG32 Space Fall contributors"
+  ],
+  "license": "MIT",
+  "tags": [
+    "arcade",
+    "shooter",
+    "retro",
+    "risc-v",
+    "prg32",
+    "multiplayer",
+    "boss",
+    "microsd",
+    "stereo",
+    "mod-music"
+  ],
+  "assets": {
+    "icon": "icon.png",
+    "splash": "splash.png",
+    "preview": "preview.mp4"
+  },
+  "architectures": []
+}
