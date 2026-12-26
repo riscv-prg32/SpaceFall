@@ -78,7 +78,7 @@ refuse this cartridge. Only the ESP32-P4 profiles have a card socket.
 |---|---|
 | `spacefall-esp32c6.prg32` | the portable cartridge for ESP32-C6 and ESP32-P4 boards (128 KiB profile) |
 | `spacefall-qemu.prg32` | the same for PRG32's QEMU firmware |
-| `spacefall-store-2.0.0.zip` (+ `.sha256`) | Cartridge Store bundle: manifest, icon, splash, QEMU preview video, both cartridges |
+| `spacefall-store-2.0.0.zip` (+ `.sha256`) | Cartridge Store bundle: manifest, icon, splash, QEMU preview video, both cartridges. The Store puts the icon and splash inside each cartridge, so they are small and the bundle tool checks that the result still fits 128 KiB |
 | `sdcard/` | copy onto the root of a FAT32 card: `PRG32/CARTS/spacefall.prg32` and a seed `HISCORE.TXT` |
 | `cartridges.sha256` | checksums of the cartridges |
 

@@ -26,6 +26,8 @@
 - The attract mode tours all sectors and bosses.
 - Fixed: accuracy could exceed 100% with a twin ship.
 - Save data of 1.0.0 is kept.
+- Store bundle (2026-12-26): smaller icon and splash, so the cartridges the Store
+  rebuilds fit 128 KiB; the colophon is included; the bundle tool checks the size.
 
 ## 1.0.0 - 2026-12-16
 

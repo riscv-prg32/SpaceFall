@@ -11,6 +11,7 @@ import tempfile
 import zipfile
 
 ROOT = Path(__file__).resolve().parents[1]
+SLOT = 128 * 1024
 
 
 def main():
@@ -25,7 +26,7 @@ def main():
     framework = Path(os.environ.get('PRG32_ROOT', ROOT.parent / 'PRG32')).resolve()
     sys.path.insert(0, str(framework))
     try:
-        from prg32.store.cartridge_format import parse_cartridge, validate_metadata
+        from prg32.store.cartridge_format import build_cartridge, parse_cartridge, validate_metadata
         from prg32.utilities.runtime_handler import validate_cartridge_contract
     except ImportError as exc:
         parser.error(f'PRG32 tooling unavailable at {framework}; set PRG32_ROOT: {exc}')
@@ -35,6 +36,8 @@ def main():
     if not re.fullmatch(r'[0-9]+\.[0-9]+\.[0-9]+(?:[-+][0-9A-Za-z.+-]+)?', version):
         parser.error('version must have three numeric components and an optional release suffix')
     manifest['version'] = version
+    # The Store drops the cartridge's own colophon unless the manifest has it.
+    manifest['colophon'] = json.loads((ROOT / 'store/colophon.json').read_text())
     manifest['architectures'] = []
     files = []
     sources = []
@@ -43,7 +46,7 @@ def main():
             continue
         path = Path(source).resolve()
         data = path.read_bytes()
-        if len(data) > 131072:
+        if len(data) > SLOT:
             parser.error(f'{architecture} exceeds 128 KiB: {len(data)} bytes')
         parse_cartridge(data)
         validate_cartridge_contract(data, context=architecture)
@@ -53,7 +56,7 @@ def main():
         sources.append(path)
     if not files:
         parser.error('provide at least --esp32c6 or --qemu with a real .prg32 artifact')
-    media = [('icon.png', (ROOT / 'store/icon.png').read_bytes()),
+    media = [('icon.png', (ROOT / 'store/icon-small.png').read_bytes()),
              ('splash.png', (ROOT / 'store/splash.png').read_bytes())]
     if args.preview:
         preview = Path(args.preview).read_bytes()
@@ -63,6 +66,17 @@ def main():
     else:
         manifest['assets'].pop('preview', None)
     validate_metadata(manifest)
+    # The Store does not serve these files as they are: it rebuilds each
+    # cartridge with the manifest, icon and splash inside. Check that result.
+    metadata = {k: v for k, v in manifest.items()
+                if k not in ('assets', 'architectures', 'colophon')}
+    for entry, (name, data) in zip(manifest['architectures'], files):
+        size = len(build_cartridge(data, metadata=metadata, icon=media[0][1],
+                                   screenshot=media[1][1], colophon=manifest['colophon'],
+                                   architecture=entry['id']))
+        print(f'{name}: {size} / {SLOT} bytes as rebuilt by the Store')
+        if size > SLOT:
+            parser.error(f'{name} would exceed 128 KiB once the Store rebuilds it: {size} bytes')
     files = [('manifest.json', (json.dumps(manifest, indent=2, ensure_ascii=False)+'\n').encode())] + media + files
     out = (ROOT / (args.out or f'dist/spacefall-store-{version}.zip')).resolve()
     checksum = out.with_suffix(out.suffix + '.sha256')
